@@ -17,7 +17,7 @@ namespace CineGraph.Controllers
 
         [HttpGet]
         public async Task<ActionResult<List<MovieDto>>> GetMovies(
-            [FromQuery] int limit = 20,
+            [FromQuery] int limit = 60,
             [FromQuery] int skip = 0,
             [FromQuery] string? search = null)
         {

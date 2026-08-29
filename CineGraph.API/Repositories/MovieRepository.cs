@@ -71,11 +71,11 @@ namespace CineGraph.Repositories
                     return null;
 
                 var castList = record["cast"].As<List<IDictionary<string, object>>>()
-                    .Select(a => new PersonDto(a["id"].ToString()!, a["name"].ToString()!, a["profileUrl"].ToString()!))
+                    .Select(a => new MoviePersonDto(a["id"].ToString()!, a["name"].ToString()!, a["profileUrl"].ToString()!))
                     .ToList();
 
                 var directorList = record["directors"].As<List<IDictionary<string, object>>>()
-                    .Select(d => new PersonDto(d["id"].ToString()!, d["name"].ToString()!, d["profileUrl"].ToString()!))
+                    .Select(d => new MoviePersonDto(d["id"].ToString()!, d["name"].ToString()!, d["profileUrl"].ToString()!))
                     .ToList();
 
                 var genreList = record["genres"].As<List<string>>();
