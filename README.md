@@ -167,3 +167,9 @@ This score is used only to rank the recommended results. Titles already marked a
 - Expand social features such as friend recommendations and shared watch parties
 - Add automated integration tests for auth and recommendation endpoints
 
+- Link to the demo - 
+https://github.com/user-attachments/assets/9a414ac0-f66b-4d78-8291-0e5a63bfb5a9
+
+
+
+
