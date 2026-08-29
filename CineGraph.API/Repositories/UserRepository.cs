@@ -319,13 +319,15 @@ public class UserRepository : IUserRepository
     {
         var contentBased = @"
             MATCH (me:User {id: $userId})-[:FAVORITED|WATCHED]->(seed:Movie)
-            MATCH (seed)-[:IN_GENRE|ACTED_IN|DIRECTED*1..2]-(rec:Movie)
+            OPTIONAL MATCH (seed)-[:IN_GENRE]->(g:Genre)<-[:IN_GENRE]-(rec:Movie)
+            OPTIONAL MATCH (seed)<-[:ACTED_IN|DIRECTED]-(p:Person)-[:ACTED_IN|DIRECTED]->(rec:Movie)
             WHERE rec.id <> seed.id
               AND NOT (me)-[:WATCHED]->(rec)
               AND NOT (me)-[:FAVORITED]->(rec)
-            WITH rec, count(DISTINCT seed) AS relevance
+            WITH rec, count(DISTINCT g) AS genreMatches, count(DISTINCT p) AS personMatches
+            WHERE genreMatches > 0 OR personMatches > 0
             RETURN rec.id AS movieId, rec.title AS title, rec.posterUrl AS posterUrl,
-                   rec.voteAverage AS voteAverage, relevance
+                   rec.voteAverage AS voteAverage, ((genreMatches * 3) + (personMatches * 2)) AS relevance
             ORDER BY relevance DESC
             LIMIT 10";
 

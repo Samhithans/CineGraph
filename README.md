@@ -143,6 +143,17 @@ The app uses a graph-based recommendation approach:
 - Exclusion of movies already watched or liked by the current user
 - Fallback to popular unseen movies when the user has no meaningful graph history yet
 
+### Recommendation score
+
+The number shown on recommendation cards is not the movie’s TMDB rating. It is a relevance score generated from the graph relationship data.
+
+In practice, the score is higher when a movie matches the user’s existing graph interests in stronger ways, such as:
+- multiple shared genres with watched or liked movies
+- shared actors or directors
+- collaborative overlap with friends or users who have similar tastes
+
+This score is used only to rank the recommended results. Titles already marked as watched or favorite are filtered out before ranking, so the score represents the strength of the match, not the movie’s popularity or a user rating.
+
 ## Notes
 
 - This project has evolved from a pathfinder-style graph prototype into a user-centric social movie application.
